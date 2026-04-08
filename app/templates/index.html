@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clay: "#B86841",
+            soil: "#6B4F3B",
+            sage: "#6F8A74",
+            moss: "#304438",
+            sand: "#F5EFE6",
+            dusk: "#1F2933",
+            harbor: "#6B8797",
+            mist: "#E4EEF3"
+          },
+          boxShadow: {
+            panel: "0 24px 80px rgba(31, 41, 51, 0.16)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(184, 104, 65, 0.22), transparent 32%),
+        radial-gradient(circle at top right, rgba(111, 138, 116, 0.20), transparent 28%),
+        linear-gradient(180deg, #fbf7f1 0%, #f4eee3 46%, #efe5d7 100%);
+    }
+
+    .grid-fabric {
+      background-image:
+        linear-gradient(rgba(107, 79, 59, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107, 79, 59, 0.06) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .metric-value {
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+    }
+
+    .metric-value-primary {
+      font-size: clamp(1.5rem, 1.05rem + 0.55vw, 2rem);
+    }
+
+    .metric-value-secondary {
+      font-size: clamp(1.35rem, 0.98rem + 0.45vw, 1.75rem);
+    }
+
+    .soft-ring {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 12px 30px rgba(31, 41, 51, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-dusk antialiased">
+  <div class="grid-fabric min-h-screen">
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section class="overflow-hidden rounded-[32px] border border-white/70 bg-white/85 shadow-panel backdrop-blur">
+        <div class="grid gap-0 lg:grid-cols-[0.82fr_1.18fr]">
+          <div class="bg-gradient-to-br from-dusk via-dusk to-moss px-6 py-10 text-sand sm:px-10 lg:px-12">
+            <div class="flex h-full max-w-lg flex-col justify-between">
+              <div>
+                <p class="mb-5 inline-flex items-center rounded-full border border-clay/35 bg-clay/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-sand/85">
+                  TerraValue
+                </p>
+                <h1 class="max-w-md text-3xl font-black leading-[1.02] tracking-tight sm:text-4xl lg:text-[3.2rem]">{{ title }}</h1>
+                <p class="mt-5 max-w-md text-base leading-7 text-sand/78">
+                  A clean, fast property pricing workspace powered by the trained TerraValue model.
+                </p>
+              </div>
+
+              <div class="mt-10 space-y-4">
+                <div class="flex flex-wrap gap-3">
+                  <div class="rounded-2xl border border-sage/25 bg-sage/10 px-4 py-3">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-sand/55">Status</p>
+                    <p class="mt-1 flex items-center gap-2 text-base font-semibold">
+                      <span class="h-2.5 w-2.5 rounded-full {% if model_ready %}bg-emerald-400{% else %}bg-red-400{% endif %}"></span>
+                      {% if model_ready %}
+                      Online
+                      {% else %}
+                      Offline
+                      {% endif %}
+                    </p>
+                  </div>
+                  <div class="rounded-2xl border border-clay/25 bg-clay/10 px-4 py-3">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-sand/55">Version</p>
+                    <p class="mt-1 text-base font-semibold">
+                      {% if model_ready %}
+                      {{ model_version }}
+                      {% else %}
+                      --
+                      {% endif %}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl border border-white/10 bg-white/5 px-5 py-4">
+                  <p class="text-sm leading-6 text-sand/72">
+                    Enter the property details, submit once, and review the predicted price range instantly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 py-10 sm:px-10 lg:px-12">
+            <div class="flex flex-col gap-8">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-soil/60">Valuation Request</p>
+                <h2 class="mt-2 text-3xl font-black tracking-tight text-dusk">Enter Property Details</h2>
+                <p class="mt-3 max-w-2xl text-sm leading-6 text-dusk/65">
+                  Fill the form and get a pricing estimate in one step.
+                </p>
+              </div>
+
+              {% if not model_ready %}
+              <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                The prediction service is not ready. {{ startup_error or "Please retrain the model artifacts before starting the API." }}
+              </div>
+              {% endif %}
+
+              <form id="prediction-form" class="grid gap-5 md:grid-cols-2">
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-dusk">Area</span>
+                  <input
+                    class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-base text-dusk shadow-sm outline-none transition focus:border-clay focus:bg-clay/[0.03] focus:ring-4 focus:ring-clay/10"
+                    id="area"
+                    name="area"
+                    type="number"
+                    min="{{ input_constraints['area']['min'] }}"
+                    max="{{ input_constraints['area']['max'] }}"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="e.g. 2500"
+                    required
+                  >
+                </label>
+
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-dusk">Age</span>
+                  <input
+                    class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-base text-dusk shadow-sm outline-none transition focus:border-clay focus:bg-clay/[0.03] focus:ring-4 focus:ring-clay/10"
+                    id="age"
+                    name="age"
+                    type="number"
+                    min="{{ input_constraints['age']['min'] }}"
+                    max="{{ input_constraints['age']['max'] }}"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="e.g. 8"
+                    required
+                  >
+                </label>
+
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-dusk">Bedrooms</span>
+                  <input
+                    class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-base text-dusk shadow-sm outline-none transition focus:border-clay focus:bg-clay/[0.03] focus:ring-4 focus:ring-clay/10"
+                    id="bedrooms"
+                    name="bedrooms"
+                    type="number"
+                    min="{{ input_constraints['bedrooms']['min'] }}"
+                    max="{{ input_constraints['bedrooms']['max'] }}"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="e.g. 3"
+                    required
+                  >
+                </label>
+
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-dusk">Bathrooms</span>
+                  <input
+                    class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-base text-dusk shadow-sm outline-none transition focus:border-clay focus:bg-clay/[0.03] focus:ring-4 focus:ring-clay/10"
+                    id="bathrooms"
+                    name="bathrooms"
+                    type="number"
+                    min="{{ input_constraints['bathrooms']['min'] }}"
+                    max="{{ input_constraints['bathrooms']['max'] }}"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="e.g. 2"
+                    required
+                  >
+                </label>
+
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-dusk">Location</span>
+                  <select
+                    class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-base text-dusk shadow-sm outline-none transition focus:border-clay focus:bg-clay/[0.03] focus:ring-4 focus:ring-clay/10"
+                    id="location"
+                    name="location"
+                    required
+                  >
+                    <option value="" selected disabled>Select a location</option>
+                    {% for option in location_options %}
+                    <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-dusk">Property Type</span>
+                  <select
+                    class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-base text-dusk shadow-sm outline-none transition focus:border-clay focus:bg-clay/[0.03] focus:ring-4 focus:ring-clay/10"
+                    id="property_type"
+                    name="property_type"
+                    required
+                  >
+                    <option value="" selected disabled>Select a property type</option>
+                    {% for option in property_type_options %}
+                    <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+
+                <div class="md:col-span-2 flex flex-col gap-3 pt-2">
+                  <button
+                    id="submit-button"
+                    type="submit"
+                    class="soft-ring inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-clay to-dusk px-5 py-4 text-base font-semibold text-white transition hover:from-soil hover:to-moss disabled:cursor-not-allowed disabled:bg-stone-400"
+                    {% if not model_ready %}disabled{% endif %}
+                  >
+                    <span id="button-text">Calculate Valuation</span>
+                    <span id="button-spinner" class="hidden h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+                  </button>
+                </div>
+              </form>
+
+              <section id="feedback-panel" class="hidden rounded-3xl border px-5 py-5"></section>
+
+              <section id="results-panel" class="hidden overflow-hidden rounded-[28px] border border-stone-200 bg-sand soft-ring">
+                <div class="border-b border-stone-200 bg-gradient-to-r from-clay/10 via-white to-mist px-5 py-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-soil/70">Estimated Valuation</p>
+                </div>
+                <div class="grid gap-px bg-stone-200 sm:grid-cols-2 xl:grid-cols-[1.12fr_0.94fr_0.94fr]">
+                  <div class="min-w-0 bg-clay/10 px-4 py-4 sm:px-5">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clay">Predicted Price</p>
+                    <p id="predicted-price" class="metric-value metric-value-primary mt-3 max-w-full font-black text-soil"></p>
+                  </div>
+                  <div class="min-w-0 bg-sage/10 px-4 py-4 sm:px-5">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-moss">Lower Bound</p>
+                    <p id="lower-bound" class="metric-value metric-value-secondary mt-3 max-w-full font-bold text-moss"></p>
+                  </div>
+                  <div class="min-w-0 bg-mist px-4 py-4 sm:col-span-2 sm:px-5 xl:col-span-1">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-harbor">Upper Bound</p>
+                    <p id="upper-bound" class="metric-value metric-value-secondary mt-3 max-w-full font-bold text-dusk"></p>
+                  </div>
+                </div>
+                <div class="grid gap-3 bg-white px-5 py-4 text-sm text-dusk/70 lg:grid-cols-[1fr_auto] lg:items-start">
+                  <p id="confidence-summary" class="max-w-2xl leading-6 text-soil/75"></p>
+                  <p id="model-summary" class="max-w-full break-words rounded-2xl bg-dusk/[0.04] px-3 py-2 font-medium leading-6 text-dusk/60 lg:max-w-xs lg:text-right"></p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById("prediction-form");
+    const submitButton = document.getElementById("submit-button");
+    const buttonText = document.getElementById("button-text");
+    const buttonSpinner = document.getElementById("button-spinner");
+    const resultsPanel = document.getElementById("results-panel");
+    const feedbackPanel = document.getElementById("feedback-panel");
+    const predictedPrice = document.getElementById("predicted-price");
+    const lowerBound = document.getElementById("lower-bound");
+    const upperBound = document.getElementById("upper-bound");
+    const confidenceSummary = document.getElementById("confidence-summary");
+    const modelSummary = document.getElementById("model-summary");
+
+    const currencyFormatter = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+
+    function setLoadingState(isLoading) {
+      submitButton.disabled = isLoading || submitButton.hasAttribute("data-force-disabled");
+      buttonText.textContent = isLoading ? "Calculating..." : "Calculate Valuation";
+      buttonSpinner.classList.toggle("hidden", !isLoading);
+    }
+
+    function showFeedback(message, tone) {
+      const toneClasses = {
+        error: "border-red-200 bg-red-50 text-red-700",
+        info: "border-blue-200 bg-blue-50 text-blue-700"
+      };
+
+      feedbackPanel.className = `rounded-3xl border px-5 py-5 text-sm ${toneClasses[tone] || toneClasses.info}`;
+      feedbackPanel.textContent = message;
+      feedbackPanel.classList.remove("hidden");
+    }
+
+    function hideFeedback() {
+      feedbackPanel.classList.add("hidden");
+      feedbackPanel.textContent = "";
+    }
+
+    function fitMetricText(element, maxSize, minSize) {
+      element.style.fontSize = `${maxSize}px`;
+
+      while (element.scrollWidth > element.clientWidth && maxSize > minSize) {
+        maxSize -= 1;
+        element.style.fontSize = `${maxSize}px`;
+      }
+    }
+
+    function showResults(result) {
+      predictedPrice.textContent = currencyFormatter.format(result.predicted_price);
+      lowerBound.textContent = currencyFormatter.format(result.confidence_interval.lower_bound);
+      upperBound.textContent = currencyFormatter.format(result.confidence_interval.upper_bound);
+      confidenceSummary.textContent = `Confidence band: +/-${Math.round(result.confidence_interval.confidence_margin * 100)}% around the point estimate.`;
+      modelSummary.textContent = `${result.model_name} | ${result.model_version}`;
+      resultsPanel.classList.remove("hidden");
+
+      requestAnimationFrame(() => {
+        fitMetricText(predictedPrice, 34, 22);
+        fitMetricText(lowerBound, 30, 20);
+        fitMetricText(upperBound, 30, 20);
+      });
+    }
+
+    async function submitPrediction(event) {
+      event.preventDefault();
+      hideFeedback();
+      resultsPanel.classList.add("hidden");
+      setLoadingState(true);
+
+      const payload = {
+        area: Number(document.getElementById("area").value),
+        bedrooms: Number(document.getElementById("bedrooms").value),
+        bathrooms: Number(document.getElementById("bathrooms").value),
+        age: Number(document.getElementById("age").value),
+        location: document.getElementById("location").value,
+        property_type: document.getElementById("property_type").value
+      };
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const responseBody = await response.json();
+        if (!response.ok) {
+          const message =
+            typeof responseBody.detail === "string"
+              ? responseBody.detail
+              : "Prediction request failed. Please review the inputs and try again.";
+          throw new Error(message);
+        }
+
+        showResults(responseBody);
+      } catch (error) {
+        showFeedback(error.message || "Unable to complete the valuation request.", "error");
+      } finally {
+        setLoadingState(false);
+      }
+    }
+
+    if (submitButton.disabled) {
+      submitButton.setAttribute("data-force-disabled", "true");
+    }
+
+    form.addEventListener("submit", submitPrediction);
+  </script>
+</body>
+</html>

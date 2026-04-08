@@ -1,0 +1,105 @@
+{
+  "version": "v3",
+  "created_at_utc": "2026-04-08T11:02:34.655508+00:00",
+  "data_path": "C:\\Users\\priya\\Desktop\\TerraValue\\data\\house_prices.csv",
+  "model_name": "GradientBoostingRegressor",
+  "target_column": "price",
+  "feature_columns": [
+    "area",
+    "bedrooms",
+    "bathrooms",
+    "age",
+    "location",
+    "property_type"
+  ],
+  "metrics": {
+    "model_name": "GradientBoostingRegressor",
+    "cv_mae_mean": 1067772.3174200207,
+    "cv_mae_std": 185180.87242101206,
+    "cv_r2_mean": 0.9874835727775896,
+    "cv_r2_std": 0.004758691267196927,
+    "cv_mape_mean": 0.053509342546105974,
+    "cv_mape_std": 0.010151849695791285,
+    "test_mae": 1008585.9287781145,
+    "test_r2": 0.9847221635644523,
+    "test_mape": 0.047516069454152786
+  },
+  "feature_importance": [
+    {
+      "feature": "area",
+      "importance": 0.662163842415224
+    },
+    {
+      "feature": "location_City Center",
+      "importance": 0.1837723939867801
+    },
+    {
+      "feature": "location_Rural",
+      "importance": 0.08831998155609458
+    },
+    {
+      "feature": "location_Suburb",
+      "importance": 0.030094322429937124
+    },
+    {
+      "feature": "bedrooms",
+      "importance": 0.02614154564117497
+    },
+    {
+      "feature": "age",
+      "importance": 0.008068712852936009
+    },
+    {
+      "feature": "bathrooms",
+      "importance": 0.001187680975475168
+    },
+    {
+      "feature": "property_type_Apartment",
+      "importance": 0.00014158932183355665
+    },
+    {
+      "feature": "property_type_House",
+      "importance": 0.00010245923134488492
+    },
+    {
+      "feature": "property_type_Villa",
+      "importance": 7.47158919957501e-06
+    }
+  ],
+  "input_constraints": {
+    "area": {
+      "min": 520.0,
+      "max": 4999.0
+    },
+    "bedrooms": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "bathrooms": {
+      "min": 1.0,
+      "max": 3.0
+    },
+    "age": {
+      "min": 0.0,
+      "max": 49.0
+    },
+    "location": {
+      "allowed_values": [
+        "City Center",
+        "Rural",
+        "Suburb"
+      ]
+    },
+    "property_type": {
+      "allowed_values": [
+        "Apartment",
+        "House",
+        "Villa"
+      ]
+    }
+  },
+  "artifacts": {
+    "model_path": "C:\\Users\\priya\\Desktop\\TerraValue\\models\\house_price_model_v3.joblib",
+    "preprocessor_path": "C:\\Users\\priya\\Desktop\\TerraValue\\models\\house_price_preprocessor_v3.joblib"
+  }
+}
