@@ -25,9 +25,10 @@ The project demonstrates more than model experimentation. It shows how to packag
 
 ## 📸 Screenshots
 
-![TerraValue Home Screen Placeholder](docs/images/terravalue-home.png)
-![Prediction Result Placeholder](docs/images/terravalue-results.png)
-![FastAPI Docs Placeholder](docs/images/terravalue-api-docs.png)
+![TerraValue Home Screen Placeholder](screenshots/01_WebView.png)
+![Prediction Result Placeholder](screenshots/02_Results.png)
+![Test Suite Placeholder](screenshots/03_pytestSuite.png)
+![FastAPI Docs Placeholder](screenshots/04_apidocs.png)
 
 ## 🧰 Tech Stack
 
@@ -154,6 +155,19 @@ TerraValue/
 │   └── house_price_preprocessor_v3.joblib
 ├── notebooks/
 │   └── 01_eda.ipynb
+├── report/
+│   └──TerraValue_Project_Report.pdf
+├── screenshots/
+│   ├── 01_WebView.png
+│   ├── 02_Results.png
+│   ├── 03_pytestSuite.png
+│   ├── Screenshot 2026-04-08 173111.png
+│   ├── Screenshot 2026-04-08 173117.png
+│   ├── Screenshot 2026-04-08 173122.png
+│   ├── Screenshot 2026-04-08 173128.png
+│   ├── Screenshot 2026-04-08 173135.png
+│   ├── Screenshot 2026-04-08 173142.png
+│   └── Screenshot 2026-04-08 173149.png
 ├── src/
 │   ├── __init__.py
 │   ├── data_preprocessing.py
